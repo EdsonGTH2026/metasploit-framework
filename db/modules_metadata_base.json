@@ -24961,7 +24961,7 @@
     "autofilter_ports": [],
     "autofilter_services": [],
     "targets": null,
-    "mod_time": "2026-02-18 15:29:09 +0000",
+    "mod_time": "2026-05-19 12:26:56 +0000",
     "path": "/modules/auxiliary/gather/kerberoast.rb",
     "is_install_path": true,
     "ref_name": "gather/kerberoast",
@@ -210223,17 +210223,17 @@
     "needs_cleanup": null
   },
   "exploit_windows/smtp/sysgauge_client_bof": {
-    "name": "SysGauge SMTP Validation Buffer Overflow",
+    "name": "SysGauge 1.5.18 SMTP Validation Buffer Overflow",
     "fullname": "exploit/windows/smtp/sysgauge_client_bof",
     "aliases": [],
     "rank": 300,
     "disclosure_date": "2017-02-28",
     "type": "exploit",
     "author": [
-      "Chris Higgins",
-      "Peter Baris"
+      "Peter Baris",
+      "Chris Higgins"
     ],
-    "description": "This module will setup an SMTP server expecting a connection from SysGauge 1.5.18\n        via its SMTP server validation. The module sends a malicious response along in the\n        220 service ready response and exploits the client, resulting in an unprivileged shell.",
+    "description": "This module will setup an SMTP server expecting a connection from SysGauge 1.5.18\n          via its SMTP server validation. The module sends a malicious response along in the\n          220 service ready response and exploits the client, resulting in an unprivileged shell.",
     "references": [
       "CVE-2017-6416",
       "EDB-41479"
@@ -210244,9 +210244,9 @@
     "autofilter_ports": [],
     "autofilter_services": [],
     "targets": [
-      "Windows Universal"
+      "SysGauge 1.5.18"
     ],
-    "mod_time": "2025-06-20 13:20:44 +0000",
+    "mod_time": "2026-03-30 14:47:11 +0000",
     "path": "/modules/exploits/windows/smtp/sysgauge_client_bof.rb",
     "is_install_path": true,
     "ref_name": "windows/smtp/sysgauge_client_bof",
