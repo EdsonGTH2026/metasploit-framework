@@ -41567,6 +41567,57 @@
     "needs_cleanup": false,
     "actions": []
   },
+  "auxiliary_scanner/http/ollama_info": {
+    "name": "Ollama Scanner",
+    "fullname": "auxiliary/scanner/http/ollama_info",
+    "aliases": [],
+    "rank": 300,
+    "disclosure_date": null,
+    "type": "auxiliary",
+    "author": [
+      "h00die"
+    ],
+    "description": "This module identifies ollama instances and enumerates the LLM\n          models which have been loaded and are running.",
+    "references": [
+      "URL-https://ollama.readthedocs.io/en/api/"
+    ],
+    "platform": "",
+    "arch": "",
+    "rport": 11434,
+    "autofilter_ports": [
+      80,
+      8080,
+      443,
+      8000,
+      8888,
+      8880,
+      8008,
+      3000,
+      8443
+    ],
+    "autofilter_services": [
+      "http",
+      "https"
+    ],
+    "targets": null,
+    "mod_time": "2026-05-07 12:00:25 +0000",
+    "path": "/modules/auxiliary/scanner/http/ollama_info.rb",
+    "is_install_path": true,
+    "ref_name": "scanner/http/ollama_info",
+    "check": false,
+    "post_auth": false,
+    "default_credential": false,
+    "notes": {
+      "Stability": [
+        "crash-safe"
+      ],
+      "Reliability": [],
+      "SideEffects": []
+    },
+    "session_types": false,
+    "needs_cleanup": false,
+    "actions": []
+  },
   "auxiliary_scanner/http/onion_omega2_login": {
     "name": "Onion Omega2 Login Brute-Force",
     "fullname": "auxiliary/scanner/http/onion_omega2_login",
