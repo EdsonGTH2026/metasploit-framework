@@ -52,7 +52,8 @@ class MetasploitModule < Msf::Auxiliary
         Opt::RPORT(21),
         OptBool.new('ANONYMOUS_LOGIN', [ true, 'Attempt to login using various anonymous FTP users', false ]), # Overwrite the AuthBrute mixin, as its not sending blank/empty user/pass
         OptBool.new('CHECK_ACCESS', [ false, 'Check READ/WRITE access for successful logins', false ]),
-        OptBool.new('EXTENDED_CHECKS', [false, 'Gather service info via FEAT, STAT and SYST', false])
+        OptBool.new('EXTENDED_CHECKS', [false, 'Gather service info via FEAT, STAT and SYST', false]),
+        OptBool.new('STORE_LOOT', [false, 'Store the directory listing as loot', true])
       ]
     )
 
@@ -151,13 +152,14 @@ class MetasploitModule < Msf::Auxiliary
       credential_data[:core] = credential_core
 
       access_level = nil
-      if datastore['CHECK_ACCESS'] || datastore['EXTENDED_CHECKS']
+      if datastore['CHECK_ACCESS'] || datastore['EXTENDED_CHECKS'] || datastore['STORE_LOOT']
         begin
           connect(true, false)
           send_user(result.credential.public)
           if send_pass(result.credential.private).to_s.start_with?('2')
             access_level = test_ftp_access(ip) if datastore['CHECK_ACCESS']
             ftp_fingerprint(username: result.credential.public) if datastore['EXTENDED_CHECKS']
+            ftp_list_directory(username: result.credential.public, save_loot: true) if datastore['STORE_LOOT']
           end
         rescue ::IOError, Errno::ECONNRESET, ::Timeout::Error => e
           print_brute level: :verror, ip: ip, port: rport, msg: e.message
