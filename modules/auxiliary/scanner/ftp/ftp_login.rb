@@ -76,19 +76,29 @@ class MetasploitModule < Msf::Auxiliary
       case result.status
       when Metasploit::Model::Login::Status::SUCCESSFUL
         yield result, credential_data
+        report_ftp_service(ip)
       when Metasploit::Model::Login::Status::UNABLE_TO_CONNECT
         print_brute level: :verror, ip: ip, port: rport, msg: "Could not connect: #{result.proof}"
+
         invalidate_login(credential_data)
+
         report_host(host: ip) unless result.proof.to_s.empty?
       else
         print_brute level: :verror, ip: ip, port: rport, msg: "Failed: #{result.credential} (#{result.status}: #{result.proof})"
+
         invalidate_login(credential_data)
+
+        if !@reported_service && result.status == Metasploit::Model::Login::Status::INCORRECT
+          @reported_service = true
+          report_ftp_service(ip)
+        end
       end
     end
   end
 
   def run_host(ip)
     @reported_banner = false
+    @reported_service = false
 
     print_brute level: :status, ip: ip, port: rport, msg: 'Starting FTP login sweep'
 
@@ -151,6 +161,8 @@ class MetasploitModule < Msf::Auxiliary
       credential_data[:access_level] = access_level if access_level
       create_credential_login(credential_data)
 
+      report_ftp_vuln(ip, result, access_level: access_level)
+
       msg = "Login Successful: #{result.credential}"
       msg << " (#{access_level})" if access_level
       print_brute level: :good, ip: ip, port: rport, msg: msg
@@ -175,5 +187,47 @@ class MetasploitModule < Msf::Auxiliary
     else
       'Read-only'
     end
+  end
+
+  def report_ftp_vuln(ip, result, access_level: nil)
+    report_vuln(
+      host: ip,
+      port: rport,
+      proto: 'tcp',
+      name: 'Weak FTP Credentials',
+      sname: 'ftp',
+      info: "Login accepted: #{result.credential}#{" (#{access_level})" if access_level}",
+      refs: references
+    )
+  end
+
+  # Msf::Exploit::Remote::Ftp may not be used/called, which would normally handle doing report_note/report_service etc
+  # ...Its only used if/when CHECK_ACCESS/STORE_LOOT/EXTENDED_CHECKS is enabled.
+  # As a result we will call them manually outside of the FTP mixin
+  def report_ftp_service(ip)
+    report_service(
+      host: ip,
+      port: rport,
+      proto: 'tcp',
+      name: 'ftp',
+      info: banner ? Rex::Text.to_hex_ascii(banner_version) : nil,
+      parents: {
+        host: ip,
+        port: rport,
+        proto: 'tcp',
+        name: 'tcp'
+      }
+    )
+
+    return unless banner
+
+    report_note(
+      host: ip,
+      port: rport,
+      proto: 'tcp',
+      sname: 'ftp',
+      type: 'ftp.banner',
+      data: { banner: Rex::Text.to_hex_ascii(banner.strip) }
+    )
   end
 end
