@@ -34641,6 +34641,60 @@
     "needs_cleanup": false,
     "actions": []
   },
+  "auxiliary_scanner/http/citrix_netscaler_cve_2026_3055": {
+    "name": "Citrix ADC (NetScaler) CVE-2026-3055 Scanner",
+    "fullname": "auxiliary/scanner/http/citrix_netscaler_cve_2026_3055",
+    "aliases": [],
+    "rank": 300,
+    "disclosure_date": "2026-03-23",
+    "type": "auxiliary",
+    "author": [
+      "watchTowr",
+      "sfewer-r7"
+    ],
+    "description": "This module scans for a vulnerability that allows a remote, unauthenticated attacker to leak memory from a\n          target Citrix ADC server configured as a SAML IdP. The leaked memory is then scanned for session cookies\n          which can be hijacked if found.",
+    "references": [
+      "CVE-2026-3055",
+      "URL-https://labs.watchtowr.com/the-sequels-are-never-as-good-but-were-still-in-pain-citrix-netscaler-cve-2026-3055-memory-overread/",
+      "URL-https://labs.watchtowr.com/please-we-beg-just-one-weekend-free-of-appliances-citrix-netscaler-cve-2026-3055-memory-overread-part-2/"
+    ],
+    "platform": "",
+    "arch": "",
+    "rport": 443,
+    "autofilter_ports": [
+      80,
+      8080,
+      443,
+      8000,
+      8888,
+      8880,
+      8008,
+      3000,
+      8443
+    ],
+    "autofilter_services": [
+      "http",
+      "https"
+    ],
+    "targets": null,
+    "mod_time": "2026-05-20 10:03:51 +0000",
+    "path": "/modules/auxiliary/scanner/http/citrix_netscaler_cve_2026_3055.rb",
+    "is_install_path": true,
+    "ref_name": "scanner/http/citrix_netscaler_cve_2026_3055",
+    "check": true,
+    "post_auth": false,
+    "default_credential": false,
+    "notes": {
+      "Stability": [
+        "crash-safe"
+      ],
+      "Reliability": [],
+      "SideEffects": []
+    },
+    "session_types": false,
+    "needs_cleanup": false,
+    "actions": []
+  },
   "auxiliary_scanner/http/clansphere_traversal": {
     "name": "ClanSphere 2011.3 Local File Inclusion Vulnerability",
     "fullname": "auxiliary/scanner/http/clansphere_traversal",
