@@ -109362,6 +109362,70 @@
     "session_types": false,
     "needs_cleanup": null
   },
+  "exploit_multi/http/dompdf_rce_cve_2022_28368": {
+    "name": "Dompdf RCE via Malicious Font Caching (CVE-2022-28368)",
+    "fullname": "exploit/multi/http/dompdf_rce_cve_2022_28368",
+    "aliases": [],
+    "rank": 600,
+    "disclosure_date": "2022-04-05",
+    "type": "exploit",
+    "author": [
+      "Maximilian Kirchmeier",
+      "Fabian Bräunlein",
+      "rvizx",
+      "msutovsky-r7",
+      "Adithya Pawar"
+    ],
+    "description": "This module exploits CVE-2022-28368, a Remote Code Execution vulnerability\n          in dompdf versions prior to 1.2.1. The vulnerability exists because dompdf\n          preserves the original file extension when caching fonts downloaded via CSS\n          @font-face rules. By pointing a @font-face src to a .php file containing a\n          valid TrueType font header with embedded PHP code, the file is saved in the\n          dompdf font cache (lib/fonts/) with its .php extension intact. The cached\n          file can then be executed by directly requesting it from the web server.\n\n          For dompdf versions <= 0.8.5, remote font loading works regardless of the\n          $isRemoteEnabled setting. For versions 0.8.6 through 1.2.0, the\n          $isRemoteEnabled option must be set to true.\n\n          This module requires the ability to inject HTML/CSS into the data processed\n          by dompdf (e.g., via an XSS, a user-controlled form field, or a direct\n          parameter) and that the dompdf font cache directory is web-accessible.",
+    "references": [
+      "CVE-2022-28368",
+      "GHSA-56gj-mvh6-rp75",
+      "URL-https://positive.security/blog/dompdf-rce",
+      "URL-https://github.com/rvizx/CVE-2022-28368"
+    ],
+    "platform": "PHP",
+    "arch": "php",
+    "rport": 80,
+    "autofilter_ports": [
+      80,
+      8080,
+      443,
+      8000,
+      8888,
+      8880,
+      8008,
+      3000,
+      8443
+    ],
+    "autofilter_services": [
+      "http",
+      "https"
+    ],
+    "targets": [
+      "PHP"
+    ],
+    "mod_time": "2026-05-20 15:50:16 +0000",
+    "path": "/modules/exploits/multi/http/dompdf_rce_cve_2022_28368.rb",
+    "is_install_path": true,
+    "ref_name": "multi/http/dompdf_rce_cve_2022_28368",
+    "check": true,
+    "post_auth": false,
+    "default_credential": false,
+    "notes": {
+      "Stability": [
+        "crash-safe"
+      ],
+      "Reliability": [
+        "repeatable-session"
+      ],
+      "SideEffects": [
+        "artifacts-on-disk",
+        "ioc-in-logs"
+      ]
+    },
+    "session_types": false,
+    "needs_cleanup": true
+  },
   "exploit_multi/http/dotcms_file_upload_rce": {
     "name": "DotCMS RCE via Arbitrary File Upload.",
     "fullname": "exploit/multi/http/dotcms_file_upload_rce",
