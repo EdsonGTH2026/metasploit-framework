@@ -92589,6 +92589,105 @@
     "needs_cleanup": null,
     "actions": []
   },
+  "exploit_linux/local/cve_2026_43284_dirty_frag": {
+    "name": "xfrm-ESP Page-Cache Write via CVE-2026-43284",
+    "fullname": "exploit/linux/local/cve_2026_43284_dirty_frag",
+    "aliases": [],
+    "rank": 400,
+    "disclosure_date": "2026-05-08",
+    "type": "exploit",
+    "author": [
+      "Hyunwoo Kim",
+      "Giovanni Heward"
+    ],
+    "description": "CVE-2026-43284 is a Linux kernel page-cache write vulnerability in the IPsec/xfrm\n          subsystem affecting ESP (Encapsulating Security Payload) fragmentation. Dubbed\n          \"DirtyFrag\", the bug allows a local unprivileged user to gain write access to read-only\n          page-cache pages by triggering a race condition in how the kernel handles shared fragments\n          when processing ESP-encapsulated UDP packets. The exploit overwrites a SUID binary on disk\n          to execute an arbitrary payload as root.",
+    "references": [
+      "CVE-2026-43284",
+      "URL-https://github.com/V4bel/dirtyfrag"
+    ],
+    "platform": "Linux,Unix",
+    "arch": "cmd",
+    "rport": null,
+    "autofilter_ports": [],
+    "autofilter_services": [],
+    "targets": [
+      "Auto"
+    ],
+    "mod_time": "2026-05-21 11:49:08 +0000",
+    "path": "/modules/exploits/linux/local/cve_2026_43284_dirty_frag.rb",
+    "is_install_path": true,
+    "ref_name": "linux/local/cve_2026_43284_dirty_frag",
+    "check": true,
+    "post_auth": false,
+    "default_credential": false,
+    "notes": {
+      "Reliability": [
+        "repeatable-session"
+      ],
+      "Stability": [
+        "crash-os-down"
+      ],
+      "SideEffects": [
+        "artifacts-on-disk",
+        "config-changes"
+      ]
+    },
+    "session_types": [
+      "shell",
+      "meterpreter"
+    ],
+    "needs_cleanup": true,
+    "actions": []
+  },
+  "exploit_linux/local/cve_2026_43500_dirty_frag": {
+    "name": "rxkad Page-Cache Write via CVE-2026-43500",
+    "fullname": "exploit/linux/local/cve_2026_43500_dirty_frag",
+    "aliases": [],
+    "rank": 400,
+    "disclosure_date": "2026-05-08",
+    "type": "exploit",
+    "author": [
+      "Hyunwoo Kim",
+      "Giovanni Heward"
+    ],
+    "description": "CVE-2026-43500 exploits a memory-corruption vulnerability in the Linux kernel's RxRPC\n          authentication subsystem (rxkad). When a crafted DATA packet is delivered to an AF_RXRPC\n          socket configured with an attacker-controlled rxkad session key, the kernel's\n          rxkad_verify_packet_1() function performs an in-place 8-byte pcbc(fcrypt) decryption\n          directly on the page-cache page referenced by the splice offset. Because the decryption\n          mutates the page in-place without marking it dirty, the corrupted in-memory view is\n          immediately visible to all processes reading from the page cache. This allows a local\n          attacker to corrupt the in-memory contents of a SUID binary and escalate privileges to root.",
+    "references": [
+      "CVE-2026-43500",
+      "URL-https://github.com/V4bel/dirtyfrag"
+    ],
+    "platform": "Linux,Unix",
+    "arch": "cmd",
+    "rport": null,
+    "autofilter_ports": [],
+    "autofilter_services": [],
+    "targets": [
+      "Auto"
+    ],
+    "mod_time": "2026-05-21 11:49:08 +0000",
+    "path": "/modules/exploits/linux/local/cve_2026_43500_dirty_frag.rb",
+    "is_install_path": true,
+    "ref_name": "linux/local/cve_2026_43500_dirty_frag",
+    "check": true,
+    "post_auth": false,
+    "default_credential": false,
+    "notes": {
+      "Reliability": [
+        "repeatable-session"
+      ],
+      "Stability": [
+        "crash-os-down"
+      ],
+      "SideEffects": [
+        "artifacts-on-disk"
+      ]
+    },
+    "session_types": [
+      "shell",
+      "meterpreter"
+    ],
+    "needs_cleanup": true,
+    "actions": []
+  },
   "exploit_linux/local/desktop_privilege_escalation": {
     "name": "Desktop Linux Password Stealer and Privilege Escalation",
     "fullname": "exploit/linux/local/desktop_privilege_escalation",
