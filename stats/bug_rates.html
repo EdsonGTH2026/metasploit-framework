@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Metasploit Stats</title>
+    <meta charset='utf-8'>
+    <!-- REQUIRED -->
+    <style>
+      body{
+        padding-top: 60px;
+      }
+    </style>
+    <link href="https://maxcdn.bootstrapcdn.com/bootswatch/3.3.5/superhero/bootstrap.min.css" rel="stylesheet" integrity="sha384-IEb1z7D4ISbz8RTKVtgjIw6KegExJgu6WdDei6Fn2xgL6f5dfyTppLEFnkFbRaxv" crossorigin="anonymous">
+    <script src="assets/bootstrap/js/jquery.min.js"></script>
+    <script src="assets/highcharts.js" type='text/javascript'></script>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <!-- EO REQUIRED -->
+  </head>
+  <body>
+    <!-- NAVBAR-->
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+            <div class="navbar-header">
+
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                 <span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+              </button> <a class="navbar-brand" href="#">Metasploit Stats</a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+              <ul class="nav navbar-nav">
+                <li><a href="https://docs.metasploit.com">Metasploit Docs</a></li>
+                <li><a href="https://github.com/rapid7/metasploit-framework">Metasploit on Github</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <!-- NAVBAR END-->
+
+    <div class='container'>
+      <div class='tabbable tabs-left'>
+        <ul class='nav nav-pills'>
+          <li>
+            
+  <li role="presentation">
+    <a href="pull_request_rates.html" >Pull Requests per Quarter</a>
+  </li>
+  <li role="presentation">
+    <a href="bug_rates.html" >Bugs per Quarter</a>
+  </li>
+  <li role="presentation">
+    <a href="feature_and_enhancement_rates.html" >Features and Enhancements per Quarter</a>
+  </li>
+  <li role="presentation">
+    <a href="index.html" >Open Pull Requests
+      <span class="badge">22 since last week</span>
+    </a>
+  </li>
+  <li role="presentation">
+    <a href="features_and_enhancements.html" >Open Features and Enhancements
+      <span class="badge">0 since last week</span>
+    </a>
+  </li>
+  <li role="presentation">
+    <a href="bugs.html" >Open Bugs
+      <span class="badge">3 since last week</span>
+    </a>
+  </li>
+  <li role="presentation">
+    <a href="metasploit_repos.html" >Metasploit Repositories</a>
+  </li>
+          </li>
+        </ul>
+        <div class='tab-content'>
+          <div class='tab-pane active'>
+            <div class='page-header'>
+              <h1 class='pagination-centered'>Bugs per Quarter by date</h1>
+            </div>
+            <script type="text/javascript">
+        $(function () {
+            $('#container').highcharts({
+                chart: {
+                    zoomType: 'x'
+                },
+                title: {
+                    text: 'Bugs per Quarter'
+                },
+                subtitle: {
+                    text: ''
+                },
+                xAxis: {
+                    type: 'datetime',
+                    dateTimeLabelFormats: { // don't display the dummy year
+                        month: '%e. %b %Y',
+                        year: '%b'
+                    },
+                    title: {
+                        text: 'Date'
+                    }
+                },
+                yAxis: {
+                    title: {
+                        text: 'Bugs per Quarter'
+                    },
+                    min: 0
+                },
+                tooltip: {
+                    headerFormat: '<b>{series.name}</b><br>',
+                    pointFormat: '{point.x:%e. %b}: {point.y:.2f}'
+                },
+
+                plotOptions: {
+                    spline: {
+                        marker: {
+                            enabled: true
+                        }
+                    }
+                },
+
+                series: [
+                  { name: "Total Opened Bugs per Quarter", data: [[1656633600000, 79], [1664582400000, 51], [1672531200000, 44], [1680307200000, 61], [1688169600000, 44], [1696118400000, 40], [1704067200000, 39], [1711929600000, 70], [1719792000000, 33], [1727740800000, 36], [1735689600000, 34], [1743465600000, 27], [1751328000000, 35], [1759276800000, 30], [1767225600000, 31], [1775001600000, 33], [1779926400000, 21]] },
+                  { name: "Total Closed Bugs per Quarter", data: [[1656633600000, 63], [1664582400000, 58], [1672531200000, 51], [1680307200000, 59], [1688169600000, 94], [1696118400000, 38], [1704067200000, 52], [1711929600000, 53], [1719792000000, 46], [1727740800000, 35], [1735689600000, 31], [1743465600000, 25], [1751328000000, 29], [1759276800000, 27], [1767225600000, 30], [1775001600000, 36], [1779926400000, 24]] },
+                  { name: "Rapid7 Opened Bugs per Quarter", data: [[1656633600000, 18], [1664582400000, 13], [1672531200000, 8], [1680307200000, 15], [1688169600000, 7], [1696118400000, 6], [1704067200000, 6], [1711929600000, 5], [1719792000000, 4], [1727740800000, 8], [1735689600000, 11], [1743465600000, 6], [1751328000000, 14], [1759276800000, 8], [1767225600000, 4], [1775001600000, 14], [1779926400000, 10]] },
+                  { name: "Rapid7 Closed Bugs per Quarter", data: [[1656633600000, 13], [1664582400000, 10], [1672531200000, 8], [1680307200000, 16], [1688169600000, 28], [1696118400000, 8], [1704067200000, 4], [1711929600000, 4], [1719792000000, 5], [1727740800000, 6], [1735689600000, 7], [1743465600000, 7], [1751328000000, 11], [1759276800000, 5], [1767225600000, 3], [1775001600000, 13], [1779926400000, 12]] },
+                ]
+            });
+        });
+            </script>
+            <div id="container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table class="table table-striped">
+      <h2>Top committers this last month</h2>
+      <tr>
+<td>jenkins-metasploit (56)</td><td>Spencer McIntyre (51)</td><td>adfoster-r7 (38)</td><td>g0t mi1k (30)</td><td>h00die (27)</td><td>Martin Sutovsky (20)</td><td>Diego Ledda (18)</td><td>Jonah Burgess (14)</td><td>jheysel-r7 (12)</td><td>jbx81-1337 (11)</td></tr>
+<tr><td>msutovsky-r7 (9)</td><td>dledda-r7 (8)</td><td>sjanusz-r7 (8)</td><td>Marshall Whittaker (7)</td><td>bootstrapbool (6)</td><td>Karan (5)</td><td>cgranleese-r7 (5)</td><td>Brendan (5)</td><td>karan (4)</td><td>Christophe De La Fuente (4)</td></tr>
+<tr><td>bhaskarbhar (4)</td><td>Jack Heysel (4)</td><td>BootstrapBool (4)</td><td>Giovanni Heward (3)</td><td>dwelch-r7 (3)</td><td>ptownes_r7 (2)</td><td>Curt Hyvarinen (2)</td><td>M4nu02 (2)</td><td>Dean Welch (2)</td><td>Simon Janusz (2)</td></tr>
+<tr><td>[Aaditya1273] (1)</td><td>Aaditya1273 (1)</td><td>inkognitobo (1)</td><td>tart0ru5 (1)</td><td>4ravind-b (1)</td><td>Adithyadspawar (1)</td><td>Curt H (1)</td><td>sfewer-r7 (1)</td><td>Meiling Miller (1)</td></tr>
+
+    </table>
+    <h2>Top items this last week</h2>
+    
+            
+    <div class="panel panel-primary">
+      <div class="panel-heading" data-toggle="collapse"
+           data-parent="#accordion" data-target="#index">
+        <h4 class="panel-title">New Open Pull Requests</h4>
+      </div>
+      <div id="index" class="panel-collapse collapse">
+      <div class="panel-body">
+        Check out some of the new Open Pull Requests for this week!
+      </div>
+      <div class="table-responsive">
+      <table class="table">
+    
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21517">
+                <span class="fa-fw fa fa-github">Update the Attic label definition</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-28T18:40:11+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              jheysel-r7
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21516">
+                <span class="fa-fw fa fa-github">pam auth backdoor</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-28T16:33:40+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21515">
+                <span class="fa-fw fa fa-github">Add Gogs rebase RCE exploit module</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-28T11:04:58+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              jburgess-r7
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21512">
+                <span class="fa-fw fa fa-github">Add MCP module notes and comments for hosts</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T12:29:22+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              adfoster-r7
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21511">
+                <span class="fa-fw fa fa-github">ssh_creds: PARSE_KNOWN_HOSTS & CRACK_KNOWN_HOSTS</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T06:52:05+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              g0tmi1k
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21510">
+                <span class="fa-fw fa fa-github">ssh_key_persistence: Bug fixes</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T06:16:29+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              g0tmi1k
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21508">
+                <span class="fa-fw fa fa-github">sshexec: Timeout & KEY_FILE support</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T22:49:57+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              g0tmi1k
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21507">
+                <span class="fa-fw fa fa-github">SSH_Login: Various improvements</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T21:10:52+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              g0tmi1k
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21505">
+                <span class="fa-fw fa fa-github">convert module dates to newer standard</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T17:27:24+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21501">
+                <span class="fa-fw fa fa-github">Add Windows Print Processor persistence module</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T14:04:26+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              M4nu02
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21499">
+                <span class="fa-fw fa fa-github">osx priv-esc cve-2024-27822</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T20:26:15+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21497">
+                <span class="fa-fw fa fa-github">Activemq jolokia exploit (CVE-2026-34197)</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T18:08:29+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21496">
+                <span class="fa-fw fa fa-github">Persistence Module Updates (create_process, mkdir, attck)</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T16:54:56+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21493">
+                <span class="fa-fw fa fa-github">Add Dalfox Unauthenticated RCE module (CVE-2026-45087)</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-24T00:42:18+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              Takahiro-Yoko
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21491">
+                <span class="fa-fw fa fa-github">Add Peyara Remote Mouse RCE  Module</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-22T18:07:28+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              capture0x
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21514">
+                <span class="fa-fw fa fa-github">Update --help-formats and --payload-options flags in Docs</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T15:28:29+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              orbit-bot
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21506">
+                <span class="fa-fw fa fa-github">guard wsl startup_folder persistence</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T19:39:48+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21504">
+                <span class="fa-fw fa fa-github">add CVEs to modules</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T17:07:17+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21502">
+                <span class="fa-fw fa fa-github">fix snmp enum bug/crash in null system_date</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T15:54:30+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21500">
+                <span class="fa-fw fa fa-github">Update LicenseFinder</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-26T11:38:57+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              adfoster-r7
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21498">
+                <span class="fa-fw fa fa-github">add more info for documentation in AGENTS.md</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T18:19:14+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              h00die
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/rex-socket/issues/84">
+                <span class="fa-fw fa fa-github">Fix the address resolution for hostnames</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T13:42:10+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              zeroSteiner
+            </td>
+          </tr></table></div></div></div>
+    <div class="panel panel-primary">
+      <div class="panel-heading" data-toggle="collapse"
+           data-parent="#accordion" data-target="#features_and_enhancements">
+        <h4 class="panel-title">New Open Features and Enhancements</h4>
+      </div>
+      <div id="features_and_enhancements" class="panel-collapse collapse">
+      <div class="panel-body">
+        Check out some of the new Open Features and Enhancements for this week!
+      </div>
+      <div class="table-responsive">
+      <table class="table">
+    </table></div></div></div>
+    <div class="panel panel-primary">
+      <div class="panel-heading" data-toggle="collapse"
+           data-parent="#accordion" data-target="#bugs">
+        <h4 class="panel-title">New Open Bugs</h4>
+      </div>
+      <div id="bugs" class="panel-collapse collapse">
+      <div class="panel-body">
+        Check out some of the new Open Bugs for this week!
+      </div>
+      <div class="table-responsive">
+      <table class="table">
+    
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21513">
+                <span class="fa-fw fa fa-github">msfmcpd issue when binding to localhost/ipv6</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-27T13:00:32+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              adfoster-r7
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21495">
+                <span class="fa-fw fa fa-github">exploit/multi/ssh/sshexec module payload encode error bug</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T08:07:44+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              10zh
+            </td>
+          </tr>
+          <tr>
+            <td class="resource_url">
+              <a target="_blank" href="https://github.com/rapid7/metasploit-framework/issues/21494">
+                <span class="fa-fw fa fa-github">payload encode error</span>
+              </a>
+            </td>
+
+            <td class="resource_date" nowrap>
+              <em>2026-05-25T08:05:30+00:00</em>
+            </td>
+
+            <td class="resource_author" nowrap>
+              10zh
+            </td>
+          </tr></table></div></div></div></div>
+  </body>
+</html>
